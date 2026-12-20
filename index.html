@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>同伴适配测验 · 动漫世界观</title>
+<meta name="description" content="30 道自评题，输出你最适配的动漫世界观 Top3，以及在那个世界里最可能与你并肩的三个人。">
+<!-- design-intent: type-led -->
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0E0B12;
+  --bg-2:#151020;
+  --bg-3:#1E1729;
+  --ink:#EDE7E0;
+  --ink-2:#A79FA8;
+  --ink-3:#6D6573;
+  --accent:#E2482F;
+  --paper:#F1EDE4;
+  --paper-2:#E5DFD3;
+  --p-ink:#191419;
+  --p-ink-2:#5B535B;
+  --line:rgba(237,231,224,.14);
+  --line-2:rgba(237,231,224,.30);
+  --line-p:rgba(25,20,25,.14);
+  --r-shell:32px;
+  --r-card:18px;
+  --r-ctl:10px;
+  --r-pill:999px;
+  --shadow-dark:0 24px 60px -20px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.05);
+  --shadow-paper:0 1px 2px rgba(20,16,24,.06), 0 10px 24px -8px rgba(20,16,24,.10), 0 40px 80px -40px rgba(20,16,24,.20);
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --display:clamp(3rem,8.6vw,7rem);
+  --h1:clamp(2.1rem,4.6vw,3.4rem);
+  --h2:clamp(1.4rem,2.4vw,1.9rem);
+  --body:clamp(1rem,1.05vw,1.0625rem);
+  --meta:.72rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-weight:300;font-size:var(--body);line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#150E13}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+.mono{font-family:var(--mono);font-size:var(--meta);letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+
+/* ---------- ground art ---------- */
+.ground{position:fixed;inset:0;z-index:0;pointer-events:none}
+.ground::before{
+  content:"";position:absolute;inset:-10%;
+  background-image:radial-gradient(circle at 1px 1px,rgba(237,231,224,.13) 1px,transparent 0);
+  background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(70% 60% at 68% 18%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(70% 60% at 68% 18%,#000 0%,transparent 72%);
+}
+.ground::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(46% 40% at 78% 8%,rgba(226,72,47,.16),transparent 70%),
+    radial-gradient(60% 50% at 8% 92%,rgba(90,60,140,.18),transparent 72%);
+}
+#app{position:relative;z-index:1}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 clamp(20px,4.5vw,48px)}
+
+/* ---------- top bar ---------- */
+.bar{
+  position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:22px clamp(20px,4.5vw,48px);color:var(--ink-3);
+}
+.bar .r{display:flex;gap:18px;align-items:center}
+.bar .r a{color:var(--ink-3);text-decoration:none;transition:color .2s}
+.bar .r a:hover{color:var(--ink)}
+.bar-hold{position:relative;z-index:3}
+.bar-hold .bar{padding-left:0;padding-right:0}
+
+/* ---------- cover ---------- */
+.cover{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.ghost{
+  position:absolute;right:-.06em;bottom:-.14em;z-index:0;
+  font-family:var(--mono);font-weight:500;line-height:.72;
+  font-size:clamp(16rem,42vw,30rem);
+  color:transparent;-webkit-text-stroke:1px rgba(237,231,224,.1);
+  animation:drift 46s ease-in-out infinite alternate;
+  pointer-events:none;user-select:none;
+}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2.4%,-3.2%,0)}}
+.cover-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(40px,8vh,90px);padding-bottom:clamp(48px,10vh,110px)}
+.kicker{color:var(--accent);margin-bottom:clamp(18px,3vh,30px);letter-spacing:.24em}
+.display{
+  font-family:var(--serif);font-weight:900;line-height:1.02;letter-spacing:-.01em;
+  font-size:var(--display);max-width:14em;
+}
+.display .l2{display:block;padding-left:.09em}
+.display em{font-style:normal;color:var(--accent)}
+.lede{margin-top:clamp(22px,3.6vh,36px);max-width:30em;color:var(--ink-2);font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.85}
+.lede b{color:var(--ink);font-weight:400}
+.meta-row{margin-top:clamp(26px,4vh,40px);color:var(--ink-3);display:flex;flex-wrap:wrap;gap:10px 22px}
+.meta-row span{white-space:nowrap}
+.cta-row{margin-top:clamp(28px,4vh,44px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:16px 34px;border-radius:var(--r-pill);
+  background:var(--accent);color:#150E13;font-weight:500;font-size:1.02rem;
+  transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(226,72,47,.75)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary .arw{font-family:var(--mono);font-size:.9rem}
+.hint{color:var(--ink-3)}
+.how{
+  margin-top:clamp(48px,8vh,86px);display:grid;gap:0;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line);
+}
+.how li{padding:22px 26px 0;border-right:1px solid var(--line)}
+.how li:first-child{padding-left:0}
+.how li:last-child{border-right:0}
+.how .n{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.12em}
+.how h3{font-family:var(--serif);font-weight:600;font-size:1.05rem;margin:8px 0 6px;letter-spacing:.01em}
+.how p{color:var(--ink-3);font-size:.92rem;line-height:1.7}
+.bound{margin-top:clamp(36px,6vh,60px);border-top:1px solid var(--line);padding-top:16px;max-width:56em}
+.bound summary{cursor:pointer;color:var(--ink-3);font-family:var(--mono);font-size:var(--meta);letter-spacing:.16em;text-transform:uppercase;list-style:none}
+.bound summary::-webkit-details-marker{display:none}
+.bound summary::after{content:" +";opacity:.6}
+.bound[open] summary::after{content:" −"}
+.bound p{margin-top:14px;color:var(--ink-3);font-size:.86rem;line-height:1.85}
+
+/* ---------- quiz ---------- */
+.quiz{min-height:100svh;display:flex;flex-direction:column;padding-bottom:40px}
+.strip{display:flex;gap:3px;margin-top:4px}
+.strip i{flex:1;height:2px;background:rgba(237,231,224,.14);transition:background .3s}
+.strip i.done{background:rgba(237,231,224,.55)}
+.strip i.cur{background:var(--accent)}
+.qhead{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0;color:var(--ink-3)}
+.qhead .back{display:flex;align-items:center;gap:8px;color:var(--ink-3);transition:color .2s}
+.qhead .back:hover:not(:disabled){color:var(--ink)}
+.qhead .back:disabled{opacity:.28;cursor:default}
+.qhead .cnt{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em}
+.qhead .cnt b{color:var(--ink);font-weight:500}
+.qbody{flex:1;display:flex;align-items:center;padding:clamp(28px,7vh,80px) 0}
+.card{
+  position:relative;width:100%;padding:clamp(26px,4vw,54px) clamp(22px,3.4vw,46px);
+  background:linear-gradient(170deg,rgba(30,23,41,.86),rgba(14,11,18,.5));
+  border:1px solid var(--line);border-radius:var(--r-shell);
+  box-shadow:var(--shadow-dark);
+}
+.card::before,.card::after{
+  content:"";position:absolute;width:11px;height:11px;border:1px solid var(--line-2);pointer-events:none;
+}
+.card::before{top:16px;left:16px;border-right:0;border-bottom:0}
+.card::after{right:16px;bottom:16px;border-left:0;border-top:0}
+.qnum{font-family:var(--mono);font-size:.78rem;letter-spacing:.2em;color:var(--accent);margin-bottom:clamp(14px,2.4vh,22px)}
+.qtext{
+  font-family:var(--serif);font-weight:600;line-height:1.5;letter-spacing:.01em;
+  font-size:clamp(1.42rem,3.1vw,2.15rem);max-width:22em;
+  text-wrap:balance;
+}
+.opts{margin-top:clamp(26px,4.4vh,42px);display:grid;gap:8px}
+.opt{
+  display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:14px;
+  width:100%;text-align:left;padding:14px 18px;
+  border:1px solid var(--line);border-radius:var(--r-ctl);
+  color:var(--ink);font-size:.98rem;line-height:1.4;
+  transition:border-color .18s,background .18s,color .18s,transform .18s;
+}
+.opt:hover{border-color:var(--line-2);background:rgba(237,231,224,.045)}
+.opt .oi{font-family:var(--mono);font-size:.78rem;color:var(--ink-3)}
+.opt .tick{display:flex;gap:4px;align-items:center}
+.opt .tick i{width:2px;height:11px;background:currentColor;opacity:.18}
+.opt .tick i.on{opacity:.95}
+.opt.is-on{background:var(--accent);border-color:var(--accent);color:#150E13;font-weight:400}
+.opt.is-on .oi{color:rgba(21,14,19,.6)}
+.qfoot{margin-top:clamp(18px,3vh,26px);color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.qfoot .k{font-family:var(--mono);font-size:var(--meta);letter-spacing:.14em}
+.qin{animation:qIn .42s cubic-bezier(.2,.7,.3,1)}
+@keyframes qIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+.card.out{transition:opacity .18s,transform .18s;opacity:0;transform:translate3d(0,-14px,0)}
+
+/* ---------- result head ---------- */
+.res-top{padding-bottom:clamp(56px,9vh,110px)}
+.fileline{color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:clamp(30px,6vh,66px)}
+.fn-en{color:var(--accent);letter-spacing:.24em}
+.fn-name{
+  font-family:var(--serif);font-weight:900;font-size:clamp(4.2rem,13vw,9.5rem);
+  line-height:.92;letter-spacing:.02em;margin:.16em 0 0;
+}
+.fn-sub{margin-top:18px;color:var(--ink-2);font-size:.98rem}
+.fn-sub b{color:var(--ink);font-weight:500}
+.fn-desc{margin-top:clamp(20px,3.4vh,32px);max-width:34em;color:var(--ink-2);line-height:1.9;font-size:clamp(1rem,1.25vw,1.08rem)}
+.fn-desc b{color:var(--ink);font-weight:400}
+.fn-data{margin-top:26px;color:var(--ink-3);letter-spacing:.1em;line-height:2}
+
+/* ---------- paper report ---------- */
+.paper{
+  position:relative;z-index:2;background:var(--paper);color:var(--p-ink);
+  border-radius:var(--r-shell) var(--r-shell) 0 0;
+  margin-top:-56px;padding:clamp(40px,7vh,84px) 0 clamp(50px,8vh,96px);
+  box-shadow:var(--shadow-paper);
+}
+.paper .mono{color:var(--p-ink-2)}
+.sec{margin-top:clamp(46px,7vh,88px);padding-top:22px;border-top:1px solid var(--line-p)}
+.sec:first-of-type{margin-top:0;border-top:0;padding-top:0}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:clamp(22px,3.6vh,34px)}
+.sec-h .no{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--accent)}
+.sec-h h2{font-family:var(--serif);font-weight:600;font-size:var(--h2);letter-spacing:.02em}
+.sec-h .note{margin-left:auto;font-family:var(--mono);font-size:var(--meta);letter-spacing:.14em;color:var(--p-ink-2)}
+
+/* bars */
+.bars{display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:5.6em 1fr 2.6em;align-items:center;gap:clamp(8px,1.6vw,18px)}
+.bar-row .bl{font-size:.88rem;color:var(--p-ink-2);letter-spacing:.04em;white-space:nowrap}
+.bar-row .bt{height:8px;background:rgba(25,20,25,.09);border-radius:2px;overflow:hidden}
+.bar-row .bf{display:block;height:100%;width:var(--w,0%);background:rgba(25,20,25,.62);border-radius:2px}
+.bar-row.top .bl{color:var(--p-ink)}
+.bar-row.top .bf{background:var(--accent)}
+.bar-row.low .bf{background:repeating-linear-gradient(135deg,rgba(25,20,25,.42) 0 3px,transparent 3px 6px)}
+.bar-row .bv{font-family:var(--mono);font-size:.76rem;color:var(--p-ink-2);text-align:right}
+.bar-sub{margin:26px 0 12px;font-family:var(--mono);font-size:var(--meta);letter-spacing:.16em;color:var(--p-ink-2)}
+.bar-cap{margin-top:16px;font-size:.86rem;line-height:1.7;color:var(--p-ink-2)}
+.map-scroll{display:none;margin-top:10px;font-family:var(--mono);font-size:var(--meta);letter-spacing:.12em;color:var(--accent)}
+
+/* map */
+.map-wrap{width:100%}
+.map{width:100%;height:auto;display:block;overflow:visible}
+.map .ax{stroke:rgba(25,20,25,.18);stroke-width:1}
+.map .lbl{font-family:var(--mono);font-size:10.5px;fill:rgba(25,20,25,.55);letter-spacing:.04em}
+.map .axis{font-family:var(--mono);font-size:10px;fill:rgba(25,20,25,.4);letter-spacing:.14em}
+.map .wdot{fill:rgba(25,20,25,.42)}
+.map .me-halo{fill:var(--accent);opacity:.18;transform-origin:center;animation:pulse 3.4s ease-in-out infinite}
+.map .me{fill:var(--accent)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.55);opacity:.06}}
+.map-cap{margin-top:14px;color:var(--p-ink-2);font-size:.82rem;line-height:1.7}
+
+/* ranking */
+.rank1{border-top:1px solid var(--line-p);padding-top:20px}
+.rank1 .nm{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.1;letter-spacing:.01em}
+.rank1 .wrk{font-family:var(--mono);font-size:var(--meta);letter-spacing:.14em;color:var(--p-ink-2);margin-top:8px}
+.rank1 .sc{display:flex;align-items:baseline;gap:8px;margin-top:18px}
+.rank1 .sc b{font-family:var(--mono);font-weight:500;font-size:2.1rem;color:var(--accent);letter-spacing:-.01em}
+.rank1 .sc span{font-family:var(--mono);font-size:var(--meta);letter-spacing:.14em;color:var(--p-ink-2)}
+.rank1 .why{margin-top:18px;max-width:40em;line-height:1.9;font-size:.98rem}
+.rank1 .why b{font-weight:500}
+.quote{margin-top:22px;padding:18px 0;border-top:1px solid var(--line-p);border-bottom:1px solid var(--line-p)}
+.quote .qk{font-family:var(--mono);font-size:var(--meta);letter-spacing:.16em;color:var(--p-ink-2)}
+.quote p{margin-top:8px;font-family:var(--serif);font-weight:600;font-size:1.06rem;line-height:1.85;max-width:36em}
+.rank-rest{margin-top:26px;display:grid;gap:0}
+.rank-rest li{display:grid;grid-template-columns:2.4em 1fr auto;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line-p)}
+.rank-rest .i{font-family:var(--mono);font-size:.78rem;color:var(--p-ink-2)}
+.rank-rest .n{font-family:var(--serif);font-weight:600;font-size:1.06rem}
+.rank-rest .n small{display:block;font-family:var(--sans);font-weight:300;font-size:.82rem;color:var(--p-ink-2);letter-spacing:.04em;margin-top:2px}
+.rank-rest .s{font-family:var(--mono);font-size:.84rem;color:var(--p-ink-2)}
+.tie{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--accent);margin-left:8px}
+
+/* companions */
+.comps{display:grid;gap:14px;grid-template-columns:1.35fr 1fr 1fr}
+.comp{border:1px solid var(--line-p);border-radius:var(--r-card);padding:20px 20px 22px;background:rgba(255,255,255,.34)}
+.comp .rel{font-family:var(--mono);font-size:var(--meta);letter-spacing:.14em;color:var(--accent)}
+.comp .cn{font-family:var(--serif);font-weight:900;font-size:1.32rem;margin-top:10px;line-height:1.2}
+.comp .cf{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--p-ink-2);margin-top:6px}
+.comp p{margin-top:14px;font-size:.9rem;line-height:1.85;color:#2C262C}
+.comp p + p{margin-top:8px;color:var(--p-ink-2)}
+.comp.big{background:rgba(255,255,255,.62)}
+.comp.big .cn{font-size:1.7rem}
+
+/* prose blocks */
+.tri{display:grid;gap:0}
+.tri > div{padding:22px 0;border-top:1px solid var(--line-p)}
+.tri > div:first-child{border-top:0;padding-top:0}
+.tri h3{font-family:var(--mono);font-size:var(--meta);letter-spacing:.16em;color:var(--accent);margin-bottom:8px}
+.tri p{max-width:42em;line-height:1.9}
+
+/* credibility */
+.cred{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);font-size:var(--meta);letter-spacing:.12em;color:var(--p-ink-2)}
+.cred b{color:var(--p-ink);font-weight:500}
+
+/* actions */
+.acts{margin-top:clamp(38px,6vh,64px);display:flex;flex-wrap:wrap;gap:12px}
+.btn-line{
+  padding:13px 24px;border-radius:var(--r-pill);border:1px solid var(--line-p);
+  font-size:.92rem;letter-spacing:.02em;transition:background .2s,border-color .2s,color .2s;
+}
+.btn-line:hover{background:var(--p-ink);color:var(--paper);border-color:var(--p-ink)}
+.btn-fill{padding:13px 26px;border-radius:var(--r-pill);background:var(--p-ink);color:var(--paper);font-size:.92rem;transition:opacity .2s}
+.btn-fill:hover{opacity:.82}
+.disclaim{margin-top:34px;color:var(--p-ink-2);font-size:.78rem;line-height:1.9;max-width:60em}
+
+/* ---------- method ---------- */
+.method{padding:clamp(30px,6vh,70px) 0 90px}
+.method h1{font-family:var(--serif);font-weight:900;font-size:var(--h1);line-height:1.15;margin-bottom:14px}
+.method .lead{color:var(--ink-2);max-width:36em;margin-bottom:clamp(34px,6vh,60px);line-height:1.9}
+.m-block{border-top:1px solid var(--line);padding:26px 0}
+.m-block h2{font-family:var(--serif);font-weight:600;font-size:1.24rem;margin-bottom:6px}
+.m-block .sn{font-family:var(--mono);font-size:var(--meta);letter-spacing:.16em;color:var(--accent);margin-bottom:10px}
+.m-block p{color:var(--ink-2);max-width:44em;line-height:1.9}
+.m-block p + p{margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.84rem}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);line-height:1.7}
+th{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+td b{color:var(--ink);font-weight:400}
+.formula{font-family:var(--mono);font-size:.82rem;color:var(--ink);background:rgba(237,231,224,.05);border:1px solid var(--line);border-radius:var(--r-ctl);padding:16px 18px;margin-top:16px;line-height:2;overflow-x:auto;white-space:pre-wrap}
+.back-home{display:inline-flex;gap:10px;align-items:center;color:var(--ink-3);margin-bottom:34px;text-decoration:none}
+.back-home:hover{color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .comps{grid-template-columns:1fr}
+  .comp.big .cn{font-size:1.4rem}
+  .how{grid-template-columns:1fr}
+  .how li{border-right:0;border-bottom:1px solid var(--line);padding:18px 0 0}
+  .how li:last-child{border-bottom:0}
+  .bar-row{grid-template-columns:4.6em 1fr 2.4em}
+}
+@media (max-width:760px){
+  .map-wrap{overflow-x:auto;margin:0 -4px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .map{min-width:560px}
+  .map-scroll{display:block}
+}
+@media (max-width:520px){
+  .display{font-size:clamp(2.5rem,12vw,3.4rem)}
+  .qtext{font-size:1.3rem}
+  .opt{padding:13px 14px;font-size:.94rem}
+  .paper{margin-top:-40px;border-radius:24px 24px 0 0}
+  .rank-rest li{grid-template-columns:2em 1fr auto}
+  .strip i{height:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="ground" aria-hidden="true"></div>
+<main id="app"></main>
+
+<script>
+/* =========================================================
+   1. 数据层
+   ========================================================= */
+
+const DIMS = {
+  EX:{n:'探索开放',s:'探索',h:'你对"没去过"有生理性的兴趣，新鲜感能直接换成分动力。',l:'你更愿意在熟悉的路上跑出速度，陌生对你是成本，不是奖励。'},
+  OR:{n:'秩序尽责',s:'秩序',h:'你把事情排好了才安心，收尾和细节在你这里不是苦差。',l:'你受得了计划随时被推翻，反倒觉得排太细是一种浪费。'},
+  SO:{n:'社交能量',s:'社交',h:'人群给你充电，独处太久你会发闷。',l:'独处不是惩罚，是回血；人一多，你会先想撤。'},
+  AG:{n:'合作宜人',s:'宜人',h:'你对别人的情绪很敏感，宁愿自己让一步，也不想看人难堪。',l:'你不爱绕弯子，也不会为了让气氛好看而改口。'},
+  ST:{n:'情绪稳定',s:'稳定',h:'你恢复得快，坏消息不会在你身上停留太久。',l:'你对外界反应强烈，好事坏事都写在身上，需要时间才能落地。'},
+  RI:{n:'风险偏好',s:'风险',h:'你对不确定不害怕，甚至有点上瘾。',l:'你要先看到底，才愿意下注。'},
+  AU:{n:'自主需求',s:'自主',h:'你受不了被安排，重要的事必须自己拍板。',l:'你不介意把决定交出去，只要那个人靠得住。'},
+  BE:{n:'归属忠诚',s:'归属',h:'你把人放在事前面，答应过的事不划算也认。',l:'你的忠诚有边界，先讲道理，再讲关系。'},
+  MO:{n:'公平道德',s:'道德',h:'你对"不公平"有生理反应，规则不合理，你很难照做。',l:'你更在意事情能不能成，公不公正属于另一本账。'},
+  AN:{n:'分析认知',s:'认知',h:'你要先把因果捋顺才下判断，结论可以慢，逻辑不能乱。',l:'你信第一感觉，很多判断来不及解释就已经做完了。'},
+  PR:{n:'求解应对',s:'求解',h:'压力越大你越往外找办法，动起来比想明白更能让你安心。',l:'压力大的时候你不急着动，先让局面冷下来。'},
+  HE:{n:'求助应对',s:'求助',h:'你会在扛不住之前就开口，这不是软弱，是效率。',l:'你习惯自己消化，难处说出口比扛着更费劲。'},
+  AV:{n:'回避应对',s:'回避',h:'冲突一起来你先离开现场，等情绪过去再回来处理。',l:'你不躲，宁可当场把难看的话说完。'}
+};
+const CORE = ['EX','OR','SO','AG','ST','RI','AU','BE','MO','AN'];
+const COPE = ['PR','HE','AV'];
+
+const ITEMS = [
+  {d:'EX',t:'到了一个完全陌生的地方，我会先去找这里有什么新鲜的。'},
+  {d:'EX',t:'同一件事，我宁愿换一种没试过的做法，也不想照着熟路再做一遍。'},
+  {d:'OR',t:'出门之前，我会把要带的东西和路线先理一遍。'},
+  {d:'OR',r:1,t:'计划做到一半被打断，我很快就能接受新的安排。'},
+  {d:'OR',t:'团队里最后检查细节、把尾巴收干净的人，一般是我。'},
+  {d:'SO',t:'和一群不熟的人待着，我会主动找话题。'},
+  {d:'SO',t:'一个人待久了，我会想找人说说话，哪怕只是闲聊。'},
+  {d:'AG',t:'别人情绪不对，我常常在对方开口之前就察觉到了。'},
+  {d:'AG',t:'气氛僵住的时候，我会先想办法把话说软。'},
+  {d:'AG',t:'为了让团队能往前推，我可以放下自己更偏好的做法。'},
+  {d:'ST',r:1,t:'被批评之后，我要很久才能回到正常状态。'},
+  {d:'ST',t:'事情搞砸了，我通常当天就能把情绪收回来。'},
+  {d:'RI',t:'有明确回报、但可能翻车的机会，我愿意押一次。'},
+  {d:'RI',t:'信息不全的时候，我倾向于先动手，边做边调。'},
+  {d:'RI',t:'危险或高强度的场面，会让我更兴奋，而不是更想退。'},
+  {d:'AU',t:'重要的事，我不太愿意别人替我拍板。'},
+  {d:'AU',r:1,t:'如果有靠得住的人愿意全权处理，我很乐意把决定交出去。'},
+  {d:'BE',t:'答应过同伴的事，就算后来变得不划算，我也会做完。'},
+  {d:'BE',t:'团队被否定的时候，我会先替它说话，而不是先分析它哪里不行。'},
+  {d:'BE',t:'就算意见不合，我也不太会站到同伴的对立面去。'},
+  {d:'MO',t:'规则明显不公平的时候，我很难照着执行。'},
+  {d:'MO',r:1,t:'只要不影响到我自己，规不规矩、公不公平，我不太会去想。'},
+  {d:'AN',t:'下判断之前，我习惯先把前因后果捋一遍。'},
+  {d:'AN',t:'复杂的问题，我会拆成几步来处理。'},
+  {d:null,attn:2,t:'这道题没有内容。请直接选择「比较不符合」。'},
+  {d:'PR',t:'压力上来的时候，我先去找眼下能做的办法。'},
+  {d:'PR',t:'同时出好几件事，我会先处理最要紧的那一件，其他先放着。'},
+  {d:'HE',t:'顶不住的时候，我会找信得过的人商量。'},
+  {d:'HE',r:1,t:'难处我很少跟别人讲，自己消化掉就算了。'},
+  {d:'AV',t:'冲突一起来，我会先离开现场，等情绪过去再说。'}
+];
+const SCALE = ['非常不符合','比较不符合','不确定 / 一般','比较符合','非常符合'];
+
+const FN_ORDER = ['LEAD','TACT','GUARD','EXEC','MEDI','SCOUT','RANGER','SEER','PRAG','VOICE'];
+const FNS = {
+  LEAD:{n:'领航',en:'FRONT',dims:['SO','RI'],desc:'你会在一群人卡在"谁先说"的时候往前半步，把方向定下来，然后承担定错的后果。你在的地方，大家会从各自盘算变成可以出发。',brief:'需要有人先拍板时，你会往前半步。',adv:'一群人卡在"谁先说"的时候，你会往前半步。你能把散着的人拧成一个方向，也愿意替这个方向承担后果。',cost:'你会越来越习惯替所有人决定，久了没人再给你提反对意见——包括那些你其实需要听的。',grow:'定期把决定权让出去一次，哪怕对方做得不如你。你要练的不是拍板，是忍住不拍板。'},
+  TACT:{n:'策士',en:'PLAN',dims:['AN','OR'],desc:'你不抢第一个说话的位置，但决定往哪走的那张纸通常是你画的。你擅长把混乱拆成几个真正起作用的变量，再从中挑一条最不坏的路。',brief:'你习惯先把地图画完再动身。',adv:'你擅长在混乱里找出真正起作用的三个变量，然后把最不坏的那条路画出来。',cost:'想得越清楚，越容易迟迟不动；也可能把别人的冲动都当成需要修正的错误。',grow:'给方案加一个"最晚动手时间"。到点就走，允许它在半路上被改。'},
+  GUARD:{n:'守护',en:'HOLD',dims:['BE','ST'],desc:'你不太在意队伍跑得多快，你在意有没有人掉队。你会记得谁昨天状态不对，也会在所有人都散场之后留下来。',brief:'你会把"人都还在"当成第一优先级。',adv:'你会记得谁状态不对、谁被落下了。你在的地方，队形不容易散。',cost:'你把别人的稳定当成自己的责任，扛久了会先把自己耗空，还不肯说。',grow:'把"我也需要被接住"这句话说出口一次。守护不是单向的。'},
+  EXEC:{n:'执行',en:'BUILD',dims:['OR','PR'],desc:'别人还在讨论方案的时候，你已经在做第一版了。你要的不是想法被夸，是事情真的落地、能交出去。你把"完成"看得比"完美"重。',brief:'你先做，再谈。',adv:'别人还在讨论，你已经做出第一版。你要的不是想法被夸，是事情真的能交出去。',cost:'你容易低估"为什么做"这件事，把力气花在把事情做对，而不是做对的事。',grow:'开动之前多问一句"这件事非做不可吗"。省下来的时间比加速更值钱。'},
+  MEDI:{n:'调和',en:'TUNE',dims:['AG','SO'],desc:'你能在气氛崩掉之前把它拧回来，也能让说不出话的人被听见。你不一定同意所有人，但你不会让分歧升级成撕裂。',brief:'你负责让对话还能继续。',adv:'你能在气氛崩掉之前把它拧回来，也能让说不出话的人被听见。',cost:'你太擅长让步，久了自己想要什么都会说不清；也可能替不该和解的事做和事佬。',grow:'允许自己有一次不圆场。有些冲突本来就该发生。'},
+  SCOUT:{n:'探索',en:'ROAM',dims:['EX','RI'],desc:'你对"没去过"这件事有生理性的兴趣。你愿意做第一个走进未知的人，哪怕回来时只有一半的收获，也觉得比原地不动值。',brief:'你愿意当第一个进去的人。',adv:'你敢做第一个走进未知的人，也愿意为没见过的东西付学费。',cost:'新鲜感会替你做决定：你会开很多头，收的尾不多；也可能把同伴拖进他没准备好的风险。',grow:'每开一个新坑，先给它配一个收尾的人——最好不是你。'},
+  RANGER:{n:'游侠',en:'SOLO',dims:['AU','EX'],desc:'你做事不需要队友，也不喜欢被安排。给你一个目标和一个不被打扰的空间，你比一整支队伍都靠得住。',brief:'你一个人也能把事情办完。',adv:'给你一个目标和一个不被打扰的空间，你比一整支队伍都靠得住。',cost:'你习惯自己扛，也不爱报备；等你真出问题时，已经没人来得及接。',grow:'保留一条"必说的信号"：只告诉一个人你在哪、什么时候回来。'},
+  SEER:{n:'观察',en:'READ',dims:['AN','AU'],desc:'你大部分时间在收集：谁在紧张、哪句话被绕开、这个人的笑是不是真的。你出手很晚，但很少看错。',brief:'你先看清，再动。',adv:'你大部分时间在收集：谁在紧张、哪句话被绕开、这个笑是不是真的。你出手晚，但很少看错。',cost:'看得太清也容易不动；你会用"还没看够"推迟所有该做的决定。',grow:'给自己定一个"信息够了就表态"的门槛，然后在门槛上真的开口。'},
+  PRAG:{n:'务实',en:'KEEP',dims:['OR','ST'],desc:'你要的是明天还在。你不追求最漂亮的那条路，你追求能持续、能兜底、不会因为一次冲动全盘皆输。',brief:'你选那条能一直走下去的路。',adv:'你选的是明天还在的路。你能把一件事维持很久，也能在崩的时候兜住底。',cost:'稳到一定程度就变成不敢动：机会来的时候你在算风险，算完它已经走了。',grow:'每年留一件"明显不划算但想试"的事。你的判断力需要新数据。'},
+  VOICE:{n:'表达',en:'SAY',dims:['SO','AG'],desc:'你把话讲出来这件事本身就有力量。你敢当面说、敢先表态，也敢替说不出口的人说。很多僵局是被你一句话撬开的。',brief:'你敢把话摆到桌面上。',adv:'你敢把话摆到桌面上，也敢替说不出口的人说。很多僵局是被你一句话撬开的。',cost:'说得快会盖过想得慢；你的直白在别人那里可能是压力，尤其在你正好说对的时候。',grow:'说之前多停两秒，先猜对方最怕听到哪一句。'}
+};
+const KIN = {
+  LEAD:['VOICE','SCOUT'], TACT:['SEER','PRAG'], GUARD:['MEDI','EXEC'], EXEC:['PRAG','GUARD'],
+  MEDI:['GUARD','VOICE'], SCOUT:['RANGER','LEAD'], RANGER:['SEER','SCOUT'], SEER:['TACT','RANGER'],
+  PRAG:['EXEC','TACT'], VOICE:['LEAD','MEDI']
+};
+const FOE = {
+  LEAD:['RANGER','SEER','PRAG'], TACT:['SCOUT','VOICE'], GUARD:['RANGER','SCOUT'],
+  EXEC:['SEER','SCOUT'], MEDI:['RANGER','PRAG'], SCOUT:['PRAG','SEER'], RANGER:['LEAD','MEDI','VOICE'],
+  SEER:['LEAD','EXEC'], PRAG:['SCOUT','VOICE'], VOICE:['SEER','TACT','PRAG']
+};
+const DIM_FN = {
+  EX:['SCOUT','RANGER'], OR:['TACT','EXEC','PRAG'], SO:['LEAD','VOICE','MEDI'], AG:['MEDI','VOICE'],
+  ST:['GUARD','PRAG'], RI:['LEAD','SCOUT'], AU:['RANGER','SEER'], BE:['GUARD','LEAD'],
+  MO:['GUARD','TACT'], AN:['TACT','SEER'], PR:['EXEC','PRAG'], HE:['GUARD','MEDI'], AV:['LEAD','EXEC']
+};
+
+const WORLDS = [
+  {id:'naruto',name:'火影忍者',place:'忍者村',x:.55,y:.72,core:['BE','OR','MO'],fric:['AU','EX'],
+   mood:'集体先于个人',
+   scene:'木叶的日常是一张排班表：任务、班次、谁跟谁组队，都写好了。你想做的事，得先在表上找到自己的位置。',
+   roster:[
+    {n:'鹿丸',fn:'TACT',how:'他嫌麻烦，但会把你的牌面全算一遍，然后告诉你哪一步是白费的。',clash:'你越想快点动手，他越要你先坐下想清楚。'},
+    {n:'春野樱',fn:'MEDI',how:'她会先问你还撑不撑得住，再谈任务；你受伤时她比你还急。',clash:'你想硬扛，她偏要你先停下来处理伤口。'},
+    {n:'宇智波佐助',fn:'RANGER',how:'他几乎不管你，但在你要走错的那一步会拦一下，然后什么也不解释。',clash:'他要的是独自变强，你要的是有人同行。'},
+    {n:'旗木卡卡西',fn:'SEER',how:'他看起来在偷懒，其实把你的习惯全记下来了，然后按你的弱点派任务。',clash:'他什么都看清了却不说，你会嫌他不够坦白。'}
+   ]},
+  {id:'jjk',name:'咒术回战',place:'咒术高专',x:-.62,y:.05,core:['RI','ST','AN'],fric:['OR','AG'],
+   mood:'用命换答案',
+   scene:'高专没有课表。任务随时来，死了就换下一个。这里没人问你准备好没有，只问你跟不跟得上。',
+   roster:[
+    {n:'五条悟',fn:'VOICE',how:'他会把你扔进最麻烦的场合，然后在旁边笑着看你怎么办。',clash:'他把危险当教学，你把危险当赌注。'},
+    {n:'伏黑惠',fn:'TACT',how:'他话少，但出发前会把退路和咒具备齐，连你没想过的都算进去了。',clash:'他要稳，你要快。'},
+    {n:'虎杖悠仁',fn:'GUARD',how:'他会挡在你前面，也会在你撑不住的时候说一句"换我"。',clash:'他谁的命都想救，你会嫌他把自己算得太轻。'},
+    {n:'钉崎野蔷薇',fn:'EXEC',how:'她不会安慰你，只会把你拽起来去做下一件事。',clash:'她的方式太直接，你的委婉在她那儿会失效。'}
+   ]},
+  {id:'gintama',name:'银魂',place:'江户万事屋',x:-.30,y:.34,core:['AU','BE','SO'],fric:['OR','ST'],
+   mood:'穷得自由',
+   scene:'万事屋的委托从找猫到救国，报酬都不够付房租。这里没人管你几点起，只看你最后有没有把事办成。',
+   roster:[
+    {n:'坂田银时',fn:'RANGER',how:'他嘴上说不管，最后总是他一个人去把事情了了。',clash:'他不许你为他冒险，你受不了这种单向的保护。'},
+    {n:'志村新八',fn:'PRAG',how:'他记账、拦你乱花钱、替你把场面圆回来。',clash:'你要去赌，他要先算房租。'},
+    {n:'神乐',fn:'SCOUT',how:'她比你还敢冲，而且从不问后果。',clash:'两个都不踩刹车的人，撞起来最狠。'},
+    {n:'土方十四郎',fn:'EXEC',how:'他按规矩办事，但会在规矩之外替你留一条缝。',clash:'他必须守局，你不肯守局。'}
+   ]},
+  {id:'csm',name:'电锯人',place:'公安对魔特异课',x:-.82,y:-.34,core:['RI','AU','PR'],fric:['OR','ST'],
+   mood:'被驯养的野兽',
+   scene:'公安给你住处、给饭、给编制，也给你拴上链子。你要的自由和活命，往往只能二选一。',
+   roster:[
+    {n:'电次',fn:'SCOUT',how:'他想到什么就做什么，会把你也拽进他的冲动里。',clash:'他的欲望写在脸上，你的藏在心里。'},
+    {n:'帕瓦',fn:'VOICE',how:'她吵闹、撒谎、抢功，但真出事时第一个喊你的名字。',clash:'她受不了被管，你受不了被拖累。'},
+    {n:'早川秋',fn:'GUARD',how:'他会给你定规矩、给你留饭，然后用命去换你能活着。',clash:'他要你活着，你要活得值得。'},
+    {n:'玛奇玛',fn:'LEAD',how:'她给你想要的一切，也让你慢慢离不开她。',clash:'她要的是掌控，你要的是自由。'}
+   ]},
+  {id:'kimetsu',name:'鬼灭之刃',place:'鬼杀队',x:.86,y:.80,core:['OR','BE','MO'],fric:['AU','RI'],
+   mood:'规矩护着人，也压着人',
+   scene:'鬼杀队的规矩比刀还硬：不准意气用事，不准丢下同伴，不准在任务里带私情。',
+   roster:[
+    {n:'灶门炭治郎',fn:'GUARD',how:'他会记得你怕什么，然后在你怕的时候站到你旁边。',clash:'他连鬼都想救，你会觉得他太软。'},
+    {n:'我妻善逸',fn:'SEER',how:'他听得出谁在说谎，也听得出你哪句话是硬撑的。',clash:'他先逃，你先上，节奏永远对不上。'},
+    {n:'嘴平伊之助',fn:'SCOUT',how:'他不管计划，直接冲进去，然后等你跟上。',clash:'他不听指挥，你忍不了失控。'},
+    {n:'蝴蝶忍',fn:'TACT',how:'她笑着把最难的活派给你，还让你觉得那是你自己选的。',clash:'她把情绪收在笑里，你要的是直话。'}
+   ]},
+  {id:'aot',name:'进击的巨人',place:'调查兵团',x:-.28,y:.68,core:['EX','RI','BE'],fric:['OR','ST'],
+   mood:'用命换真相',
+   scene:'墙外的世界没有地图，每一次出墙都可能回不来。这里的人靠"我为什么出发"活着，不靠胜算。',
+   roster:[
+    {n:'利威尔',fn:'EXEC',how:'他不解释，只示范一遍，然后要你自己做到。',clash:'他要求绝对的干净利落，你的犹豫在他眼里是浪费。'},
+    {n:'阿尔敏',fn:'TACT',how:'他会在所有人喊冲的时候，指出那面墙后面到底有什么。',clash:'他算得太多，你嫌他不够果断。'},
+    {n:'三笠',fn:'GUARD',how:'她只守一个人，但会顺带把那个人身边的人也守住。',clash:'她的忠诚有边界，你的没有。'},
+    {n:'韩吉',fn:'SCOUT',how:'她会拉着你去看她刚发现的东西，眼睛发亮。',clash:'她把好奇心放在安全前面，你把队友放在前面。'}
+   ]},
+  {id:'onepiece',name:'海贼王',place:'草帽一伙',x:-.55,y:-.18,core:['EX','AU','BE'],fric:['OR','AV'],
+   mood:'自由得没有退路',
+   scene:'船往哪开由船长说了算，没人管你想不想去。你要是受不了这种不讲道理的自由，就会在第一个岛下船。',
+   roster:[
+    {n:'蒙奇·D·路飞',fn:'LEAD',how:'他不管你行不行，先把你算进队伍里，然后等你跟上。',clash:'他决定的事不会改，你的意见只在事后被听见。'},
+    {n:'罗罗诺亚·索隆',fn:'GUARD',how:'他不说话，站在你后面，等你把话说完。',clash:'他服从船长的判断，你不一定。'},
+    {n:'娜美',fn:'PRAG',how:'她先算钱、算风险、算退路，然后才答应帮你。',clash:'她要稳妥，你要赌。'},
+    {n:'妮可·罗宾',fn:'SEER',how:'她什么都知道，但只在你问的时候说一半。',clash:'她把真话留到最后，你把真话摆到最前。'}
+   ]},
+  {id:'hxh',name:'全职猎人',place:'猎人协会',x:-.70,y:-.62,core:['EX','AN','AU'],fric:['OR','AG'],
+   mood:'没有指令的世界',
+   scene:'猎人协会只发执照，不发指令。没人安排你，也没人救你，你得自己找到下一件值得做的事。',
+   roster:[
+    {n:'小杰',fn:'SCOUT',how:'他会毫无保留地相信你，然后拉着你去撞那扇门。',clash:'他的直觉压过你的计算。'},
+    {n:'奇犽',fn:'EXEC',how:'他下手快、判断准，替你把脏活干了还不说。',clash:'他习惯独自担着，你要的是共同承担。'},
+    {n:'酷拉皮卡',fn:'TACT',how:'他把每一条信息都记下来，然后给你一份最稳的方案。',clash:'他被目标绑住，你会被他一起绑进去。'},
+    {n:'雷欧力',fn:'MEDI',how:'他会先骂你两句，再帮你把事办了。',clash:'他的粗糙会硌到你，你的细腻会让他不知所措。'}
+   ]},
+  {id:'fma',name:'钢之炼金术师',place:'军部与旅途',x:.62,y:.30,core:['MO','OR','AN'],fric:['AU','AV'],
+   mood:'一切都要等价交换',
+   scene:'等价交换是这里的物理法则：想要什么，先算清要拿什么去换。军部能给你资源，也要求你先服从。',
+   roster:[
+    {n:'爱德华·艾尔利克',fn:'EXEC',how:'他不等批准，先动手，然后用自己的方式承担后果。',clash:'他受不了别人替他决定，你也不。'},
+    {n:'阿尔冯斯',fn:'MEDI',how:'他会先听你说完，再说出那句你不想听但需要听的话。',clash:'他太能容，你会以为他没立场。'},
+    {n:'罗伊·马斯坦',fn:'LEAD',how:'他把人当棋子摆，但会为棋子去烧掉整座城。',clash:'他要你服从全局，你要问这一局值不值。'},
+    {n:'温莉',fn:'PRAG',how:'她不跟你谈理想，只问你这个东西能不能撑住。',clash:'她要你活着回来，你要把事做完。'}
+   ]},
+  {id:'eva',name:'EVA',place:'第三新东京',x:.18,y:-.48,core:['AN','EX','AV'],fric:['SO','RI'],
+   mood:'被推上驾驶舱',
+   scene:'第三新东京是一座为战斗建的城市。你被叫来驾驶，没有人先问你愿不愿意；不愿意的人，也得上。',
+   roster:[
+    {n:'碇真嗣',fn:'RANGER',how:'他不想上，但还是上了；他懂你不想上的那一部分。',clash:'两个人一起退，就没人往前。'},
+    {n:'绫波丽',fn:'SEER',how:'她安静地在，你说什么她都接住，不追问。',clash:'她没有自己的欲望，你会替她着急。'},
+    {n:'明日香',fn:'VOICE',how:'她用最难听的话激你，因为她只会用这种方式在乎。',clash:'她的骄傲撞你的自尊，谁也不肯先低头。'},
+    {n:'葛城美里',fn:'LEAD',how:'她把你当大人用，也把你当孩子护。',clash:'她要你服从作战，你要先弄明白为什么。'}
+   ]},
+  {id:'spy',name:'间谍过家家',place:'伪装家庭',x:.32,y:.55,core:['ST','AG','BE'],fric:['RI','EX'],
+   mood:'假家庭里的真日常',
+   scene:'这个家是任务搭的景，但晚饭是真的。谁都不能说真话，谁都在维护这个假得刚刚好的日常。',
+   roster:[
+    {n:'劳埃德·福杰',fn:'TACT',how:'他把每一步都排练过，连你可能会说的话都准备了三个版本。',clash:'他习惯演，你要真。'},
+    {n:'约尔·福杰',fn:'EXEC',how:'她话不多，答应的事一定做到，包括保护你。',clash:'她的世界非黑即白，你的灰色地带她进不去。'},
+    {n:'阿尼亚',fn:'VOICE',how:'她会把你心里的话大声说出来，然后一脸无辜。',clash:'她藏不住事，你藏太多。'},
+    {n:'弗兰基',fn:'PRAG',how:'他先谈价，再谈感情，最后往往还是帮了。',clash:'他算得太清，你觉得他凉。'}
+   ]},
+  {id:'frieren',name:'葬送的芙莉莲',place:'旅途',x:-.18,y:-.78,core:['AU','EX','ST'],fric:['OR','SO'],
+   mood:'时间不对等',
+   scene:'旅途没有终点，只有下一座城。时间对这里的人不公平：你的一瞬，是同伴的一生。',
+   roster:[
+    {n:'芙莉莲',fn:'SEER',how:'她会在几十年后突然想起你说过的一句话，然后回来找你。',clash:'她的时间尺度和你的不一样，你等不起。'},
+    {n:'菲伦',fn:'PRAG',how:'她会盯着你吃饭、睡觉、别乱来，像个管事的。',clash:'她要规律，你要自由。'},
+    {n:'修塔尔克',fn:'EXEC',how:'他怕，但还是站在最前面，然后回头确认你在。',clash:'他需要人推一把，你需要人拽一下。'},
+    {n:'辛美尔',fn:'LEAD',how:'他会替你把这件事说成值得做的，然后真的去做。',clash:'他走得太快，你跟不上他的结局。'}
+   ]},
+  {id:'edgerunners',name:'赛博朋克：边缘行者',place:'夜之城',x:-.88,y:.12,core:['RI','AU','SO'],fric:['OR','ST'],
+   mood:'一切都能抵押',
+   scene:'这里没有规则，只有价码。你想往上走，就得先接受身体和名字都可以被抵押。',
+   roster:[
+    {n:'大卫·马丁内斯',fn:'EXEC',how:'他接下所有活，把自己磨到极限，也把你护在后面。',clash:'他把命当耗材，你劝不动。'},
+    {n:'露西',fn:'RANGER',how:'她带你去看她藏起来的那个地方，那是她唯一的软处。',clash:'她要逃出去，你要留下来。'},
+    {n:'瑞贝卡',fn:'VOICE',how:'她嘴上不饶人，枪口永远先替你抬起来。',clash:'她的火力太足，你的谨慎会显得像退。'},
+    {n:'曼恩',fn:'LEAD',how:'他给你位置、给你活干，也给你一套他的规矩。',clash:'他要你听他的，你要自己判断。'}
+   ]},
+  {id:'dungeon',name:'迷宫饭',place:'迷宫生态',x:.70,y:-.10,core:['PR','OR','ST'],fric:['RI','AV'],
+   mood:'先吃饭，再下矿',
+   scene:'迷宫里死人最多的地方不是怪物，是饿。这里的第一原则不是打赢，是活着吃完这一顿。',
+   roster:[
+    {n:'莱欧斯',fn:'SCOUT',how:'他会兴奋地研究刚差点吃掉你的那只怪物，然后建议大家煮了它。',clash:'他的好奇心没有刹车，你的谨慎会被当成扫兴。'},
+    {n:'玛露西尔',fn:'TACT',how:'她一边抱怨一边把最难的术式准备好，救完你还要说你两句。',clash:'她要脸面，你不要。'},
+    {n:'奇尔查克',fn:'PRAG',how:'他先算陷阱、算补给、算退路，然后才肯往前走一步。',clash:'他随时准备撤，你不肯半途走。'},
+    {n:'先西',fn:'GUARD',how:'他先让你吃上一口热的，再谈迷宫和死活。',clash:'他把吃饭排在任务前，你会觉得他拖。'}
+   ]}
+];
+
+/* =========================================================
+   2. 状态
+   ========================================================= */
+const KEY = 'cfp.v1';
+const S = { answers:new Array(ITEMS.length).fill(0), idx:0, t0:0, done:0, code:'', at:0 };
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(o && Array.isArray(o.answers) && o.answers.length === ITEMS.length){
+      S.answers = o.answers; S.idx = o.idx|0; S.t0 = o.t0||0; S.done = o.done?1:0; S.code = o.code||''; S.at = o.at||0;
+    }
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+function reset(){
+  S.answers = new Array(ITEMS.length).fill(0);
+  S.idx = 0; S.t0 = Date.now(); S.done = 0; S.code = ''; S.at = 0;
+  save();
+}
+function answeredCount(){ return S.answers.filter(v=>v>0).length; }
+
+/* =========================================================
+   3. 计分
+   ========================================================= */
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function mean(a){ return a.length ? a.reduce((x,y)=>x+y,0)/a.length : 0; }
+
+function score(){
+  const raw = {}, buckets = {};
+  Object.keys(DIMS).forEach(k=>buckets[k]=[]);
+  ITEMS.forEach((it,i)=>{
+    if(!it.d) return;
+    const v = S.answers[i]; if(!v) return;
+    buckets[it.d].push(it.r ? 6-v : v);
+  });
+  Object.keys(buckets).forEach(k=>{ raw[k] = buckets[k].length ? mean(buckets[k]) : 3; });
+
+  const s = {};
+  Object.keys(raw).forEach(k=>{ s[k] = (raw[k]-1)/4; });
+
+  // 反向题一致性：同维度里正/反向题均值差
+  const gaps = [];
+  Object.keys(DIMS).forEach(k=>{
+    const pos = [], rev = [];
+    ITEMS.forEach((it,i)=>{ if(it.d!==k) return; const v=S.answers[i]; if(!v) return;
+      (it.r?rev:pos).push(it.r? 6-v : v); });
+    if(pos.length && rev.length) gaps.push(Math.abs(mean(pos)-mean(rev)));
+  });
+  const gap = gaps.length ? mean(gaps) : 0;
+
+  // 注意力题
+  const ai = ITEMS.findIndex(it=>it.attn);
+  const attnOK = S.answers[ai] === ITEMS[ai].attn;
+
+  const dur = S.t0 ? (Date.now() - S.t0)/1000 : 0;
+  let cred = 'ok';
+  if(!attnOK || dur < 90) cred = 'low';
+  else if(gap > 1.25) cred = 'soft';
+
+  // 主功能
+  const R = raw;
+  const rules = {
+    LEAD:  [R.SO>=3.5 && R.RI>=3.5, .45*R.SO + .35*R.RI + .20*R.BE],
+    TACT:  [R.AN>=3.5 && R.OR>=3.5, .50*R.AN + .35*R.OR + .15*R.ST],
+    GUARD: [R.BE>=3.5 && R.ST>=3.5, .50*R.BE + .35*R.ST + .15*R.AG],
+    EXEC:  [R.OR>=3.5 && R.PR>=3.5, .50*R.OR + .30*R.PR + .20*R.RI],
+    MEDI:  [R.AG>=3.8 && R.SO>=3.0, .65*R.AG + .25*R.SO + .10*R.ST],
+    SCOUT: [R.EX>=3.5 && R.RI>=3.5, .50*R.EX + .35*R.RI + .15*R.AU],
+    RANGER:[R.AU>=3.5 && R.SO<=2.6, .55*R.AU + .25*R.EX + .20*R.AN],
+    SEER:  [R.AN>=3.5 && R.SO<=3.0, .60*R.AN + .25*R.AU + .15*R.MO],
+    PRAG:  [R.OR>=3.5 && R.ST>=3.5 && R.RI<=3.2, .40*R.OR + .35*R.ST + .25*R.PR],
+    VOICE: [R.SO>=4.0 && R.AG>=3.0, .65*R.SO + .25*R.AG + .10*R.RI]
+  };
+  const strength = FN_ORDER.map(f=>({f, hit:rules[f][0], st:rules[f][1]}));
+  let hits = strength.filter(o=>o.hit).sort((a,b)=>b.st-a.st);
+  if(!hits.length) hits = strength.slice().sort((a,b)=>b.st-a.st);
+  const mainFn = hits[0].f;
+  const subFn  = (hits[1] || strength.filter(o=>o.f!==mainFn).sort((a,b)=>b.st-a.st)[0]).f;
+
+  // 世界观匹配
+  const ws = WORLDS.map(w=>{
+    const c = mean(w.core.map(k=>s[k]));
+    const f = mean(w.fric.map(k=>s[k]));
+    const sc = clamp(50 + 55*(c-0.5) - 25*(f-0.5), 0, 100);
+    return {w, sc:Math.round(sc)};
+  }).sort((a,b)=>b.sc-a.sc);
+
+  const top3 = ws.slice(0,3);
+
+  const companions = pickCompanions(top3[0].w, mainFn, subFn, R);
+
+  const coreSorted = CORE.slice().sort((a,b)=>R[b]-R[a]);
+
+  return {
+    raw, s, gap, cred, attnOK, dur, mainFn, subFn, ws:top3, allWs:ws,
+    companions, high:coreSorted.slice(0,3), low:coreSorted.slice(-2).reverse()
+  };
+}
+
+function fnDimsScore(f){ return FNS[f].dims; }
+
+function pickCompanions(world, mainFn, subFn, R){
+  const roster = world.roster;
+  const used = new Set();
+  const coreSorted = CORE.slice().sort((a,b)=>R[a]-R[b]);
+  const bottom = coreSorted.slice(0,3);
+
+  // 相似支持：同功能 → 相邻功能 → 首位
+  const sim = roster.find(c=>c.fn===mainFn)
+            || roster.find(c=>(KIN[mainFn]||[]).includes(c.fn))
+            || roster[0];
+  used.add(sim.n);
+
+  // 高张力成长：优先功能相撞、且压在低维上的角色
+  const rankT = c=>{
+    let sc = 0;
+    if((FOE[mainFn]||[]).includes(c.fn)) sc += 3;
+    FNS[c.fn].dims.forEach(d=>{ if(R[d] < 3.0) sc += (3.0-R[d]); });
+    return sc;
+  };
+  const tPool = roster.filter(c=>!used.has(c.n));
+  const tension = tPool.slice().sort((a,b)=>rankT(b)-rankT(a))[0] || roster[roster.length-1];
+  used.add(tension.n);
+
+  // 互补补位：优先覆盖你最低的三个维度，并尽量避开与主功能相冲的角色
+  const rankC = c=>{
+    let sc = 0;
+    bottom.forEach((d,idx)=>{ if(DIM_FN[d].includes(c.fn)) sc += (3-idx)*2; });
+    if(!(FOE[mainFn]||[]).includes(c.fn)) sc += .6;
+    return sc;
+  };
+  const cPool = roster.filter(c=>!used.has(c.n));
+  const comp = cPool.slice().sort((a,b)=>rankC(b)-rankC(a))[0] || roster[0];
+  used.add(comp.n);
+
+  const compDim = bottom.find(d=>DIM_FN[d].includes(comp.fn)) || bottom[0];
+  const tensionDim = FNS[tension.fn].dims.find(d=>R[d] < 3.2) || coreSorted[0];
+
+  return {sim, comp, tension, compDim, tensionDim, world};
+}
+
+/* =========================================================
+   4. 文本拼装
+   ========================================================= */
+function fmt(v){ return (Math.round(v*10)/10).toFixed(1); }
+function pct(s){ return Math.round(s*100); }
+
+function credText(cred){
+  if(cred==='low') return '偏低';
+  if(cred==='soft') return '一般';
+  return '可参考';
+}
+function credNote(cred, r){
+  if(cred==='low'){
+    if(!r.attnOK) return '有一道检验题没有按提示作答，结果可能不是你真实的样子。建议重测一次。';
+    return '整套题用时过短（' + Math.round(r.dur) + ' 秒），答案可能偏向随手选择，建议重测。';
+  }
+  if(cred==='soft') return '正反向题目之间出现了一点矛盾（一致性 ' + Math.round((1-r.gap/4)*100) + '%），说明你在某些题上处于中间地带。';
+  return '正反向题目回答一致，注意力检验通过。';
+}
+
+function buildShare(r){
+  const t = r.ws.map((o,i)=>'第'+(i+1)+' '+o.w.name+'（'+o.sc+'）').join(' / ');
+  return '《同伴适配测验》\n我的队伍定位：'+FNS[r.mainFn].n+'（副：'+FNS[r.subFn].n+'）\n'
+    + '世界观：'+t+'\n'
+    + '同伴：'+r.companions.sim.n+' / '+r.companions.comp.n+' / '+r.companions.tension.n+'\n'
+    + '你在哪个世界被留下？';
+}
+
+/* =========================================================
+   5. 视图
+   ========================================================= */
+const app = document.getElementById('app');
+
+function topBar(right){
+  return '<div class="bar">'
+    + '<div class="mono">Companion&nbsp;Fit&nbsp;Protocol</div>'
+    + '<div class="r mono">'+(right||'v1.0 / 30 items')+'</div>'
+    + '</div>';
+}
+
+/* ---- 封面 ---- */
+function viewCover(){
+  const prog = answeredCount();
+  const resume = prog > 0 && prog < ITEMS.length;
+  const finished = S.done && S.code && prog === ITEMS.length;
+  let cta;
+  if(finished){
+    cta = '<button class="btn-primary" data-go="result">查看上次结果 <span class="arw">→</span></button>'
+        + '<button class="btn-line" data-act="restart">再测一次</button>';
+  }else if(resume){
+    cta = '<button class="btn-primary" data-go="quiz">继续上次 <span class="arw">第 '+(S.idx+1)+' 题 →</span></button>'
+        + '<button class="btn-line" data-act="restart">重新开始</button>';
+  }else{
+    cta = '<button class="btn-primary" data-go="quiz">开始 <span class="arw">→</span></button>';
+  }
+  return '<div class="cover">'
+    + '<div class="ghost" aria-hidden="true">30</div>'
+    + '<div class="wrap bar-hold">'+topBar()+'</div>'
+    + '<div class="wrap cover-in">'
+    +   '<div class="kicker mono">非官方同人 · 自我探索</div>'
+    +   '<h1 class="display"><span>你会被哪个</span><span class="l2">世界留下<em>。</em></span></h1>'
+    +   '<p class="lede">三十道题，测出你最适配的动漫世界观，以及在那里最可能与你并肩的三个人。'
+    +   '不是测你<b>像谁</b>——是测你<b>适合跟谁一起活下来</b>。</p>'
+    +   '<div class="meta-row mono"><span>30 题</span><span>约 7 分钟</span><span>14 个世界观</span><span>5 点量表</span></div>'
+    +   '<div class="cta-row">'
+    +     cta
+    +     '<span class="hint mono">Enter</span>'
+    +   '</div>'
+    +   '<ol class="how">'
+    +     '<li><div class="n">01</div><h3>按第一反应答</h3><p>没有标准答案，也没有时间限制。第一次冒出来的那个念头，比想清楚之后的那个更准。</p></li>'
+    +     '<li><div class="n">02</div><h3>选程度，不选对错</h3><p>每题 5 档，从"非常不符合"到"非常符合"。中间那档不是"不会"，是"确实看情况"。</p></li>'
+    +     '<li><div class="n">03</div><h3>中途可以退</h3><p>随时回上一题；关掉页面也不会丢，回来还能接着答。</p></li>'
+    +   '</ol>'
+    +   '<details class="bound"><summary>边界声明与知情同意</summary>'
+    +     '<p>本测验是非官方同人娱乐性自我探索工具，不是临床诊断、命运判定或角色鉴定。维度设计、计分方式与阈值见《方法与边界》。'
+    +     '文中动漫世界观与角色名称版权归原作者及权利方所有，本测验与任何官方无关，不得作为官方测试传播，也不得用于付费产品。'
+    +     '30 题短版的信度低于长版，结果仅供参考。</p>'
+    +   '</details>'
+    + '</div></div>';
+}
+
+/* ---- 答题 ---- */
+function viewQuiz(){
+  if(!S.t0){ S.t0 = Date.now(); save(); }
+  const i = clamp(S.idx, 0, ITEMS.length-1);
+  const it = ITEMS[i];
+  const v = S.answers[i];
+  const strip = ITEMS.map((_,k)=>{
+    const cls = S.answers[k] ? 'done' : '';
+    return '<i class="'+(k===i?'cur':cls)+'"></i>';
+  }).join('');
+  const opts = SCALE.map((lab,k)=>{
+    const val = k+1;
+    const ticks = '<span class="tick">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=val?'on':'')+'"></i>').join('')+'</span>';
+    return '<button class="opt'+(v===val?' is-on':'')+'" data-v="'+val+'" data-i="'+i+'" role="radio" aria-checked="'+(v===val)+'">'
+      + '<span class="oi">'+val+'</span><span class="ol">'+lab+'</span>'+ticks+'</button>';
+  }).join('');
+  return '<div class="quiz"><div class="wrap">'
+    + topBar('<span id="pcount">'+String(i+1).padStart(2,'0')+' / 30</span>')
+    + '<div class="strip" aria-hidden="true">'+strip+'</div>'
+    + '<div class="qhead">'
+    +   '<button class="back mono" data-act="prev"'+(i===0?' disabled':'')+'>← 上一题</button>'
+    +   '<span class="cnt">PROGRESS <b>'+Math.round(i/ITEMS.length*100)+'%</b></span>'
+    + '</div>'
+    + '<div class="qbody"><div class="card qin" id="qcard">'
+    +   '<div class="qnum">Q '+String(i+1).padStart(2,'0')+'</div>'
+    +   '<div class="qtext">'+it.t+'</div>'
+    +   '<div class="opts" role="radiogroup" aria-label="选择符合程度">'+opts+'</div>'
+    +   '<div class="qfoot"><span class="k">按 1–5 快速作答</span><span class="k">'+(i===ITEMS.length-1?'答完即出结果':'')+'</span></div>'
+    + '</div></div>'
+    + '</div></div>';
+}
+
+/* ---- 结果 ---- */
+function viewResult(){
+  if(!S.code || !S.done){ return viewCover(); }
+  const r = score();
+  const fn = FNS[r.mainFn], sub = FNS[r.subFn];
+  const unit = '&nbsp;/&nbsp;';
+
+  /* 头部 */
+  let h = '<div class="res-top"><div class="wrap">'
+    + topBar('result')
+    + '<div class="fileline mono"><span>FILE '+S.code+'</span><span>'+ (new Date(S.at||Date.now())).toLocaleDateString('zh-CN') +'</span><span>'+Math.max(1,Math.round(r.dur/60))+' MIN</span></div>'
+    + '<div class="fn-en mono">'+fn.en+' — '+String(FN_ORDER.indexOf(r.mainFn)+1).padStart(2,'0')+'</div>'
+    + '<h1 class="fn-name">'+fn.n+'</h1>'
+    + '<div class="fn-sub">副功能 <b>'+sub.n+'</b>　'+sub.brief+'</div>'
+    + '<p class="fn-desc">'+fn.desc+'</p>'
+    + '<p class="fn-data mono">HIGH '+r.high.map(k=>DIMS[k].s+' '+fmt(r.raw[k])).join(unit)+'<br>LOW '+r.low.map(k=>DIMS[k].s+' '+fmt(r.raw[k])).join(unit)+'</p>'
+    + '</div></div>';
+
+  /* 纸面报告 */
+  h += '<section class="paper"><div class="wrap">';
+
+  // 01 核心剖面
+  h += '<div class="sec"><div class="sec-h"><span class="no">01</span><h2>核心剖面</h2><span class="note">0 — 100</span></div>';
+  h += '<p style="max-width:44em;margin-bottom:22px;line-height:1.9">'+DIMS[r.high[0]].h+'　'+DIMS[r.low[0]].l+'</p>';
+  h += '<div class="bars">';
+  CORE.forEach(k=>{
+    const cls = r.high.includes(k) ? 'top' : (r.low.includes(k) ? 'low' : '');
+    h += '<div class="bar-row '+cls+'"><span class="bl">'+DIMS[k].n+'</span>'
+      + '<span class="bt"><span class="bf" style="--w:'+pct(r.s[k])+'%;--d:'+(CORE.indexOf(k)*0.05).toFixed(2)+'s"></span></span>'
+      + '<span class="bv">'+pct(r.s[k])+'</span></div>';
+  });
+  h += '</div><div class="bar-sub">压力下的三种反应 · 相对占比</div><div class="bars">';
+  const copeSum = COPE.reduce((a,k)=>a+r.raw[k],0);
+  COPE.forEach(k=>{
+    const share = copeSum ? r.raw[k]/copeSum*100 : 33;
+    h += '<div class="bar-row"><span class="bl">'+DIMS[k].n+'</span>'
+      + '<span class="bt"><span class="bf" style="--w:'+Math.round(share)+'%;--d:0.55s"></span></span>'
+      + '<span class="bv">'+Math.round(share)+'</span></div>';
+  });
+  h += '</div><p class="bar-cap">朱色为最高三项，斜纹为最低两项；数值是标准化后的 0—100 分，不是百分位排名。</p></div>';
+
+  // 02 世界坐标
+  h += '<div class="sec"><div class="sec-h"><span class="no">02</span><h2>你的世界坐标</h2><span class="note">取景 14 个世界观</span></div>';
+  h += worldMap(r);
+  h += '<p class="map-scroll">图表可左右滑动查看完整坐标 →</p>';
+  h += '<p class="map-cap">横轴：越往右越靠秩序，越往左越靠混沌。纵轴：越往上越容易和人结队，越往下越倾向于独自行动。红点是你。</p></div>';
+
+  // 03 世界观 Top3
+  const w1 = r.ws[0];
+  h += '<div class="sec"><div class="sec-h"><span class="no">03</span><h2>你会落在哪里</h2><span class="note">Top 3</span></div>';
+  h += '<div class="rank1">'
+    + '<div class="nm">'+w1.w.name+'</div>'
+    + '<div class="wrk">'+w1.w.place+' · '+w1.w.mood+'</div>'
+    + '<div class="sc"><b data-count="'+w1.sc+'">'+w1.sc+'</b><span>匹配分 / 100</span></div>'
+    + '<p class="why">'+w1.w.core.map(k=>'<b>'+DIMS[k].s+' '+fmt(r.raw[k])+'</b>').join('　')
+      + '　——你的核心维度对上了它的底色；而 '
+      + w1.w.fric.map(k=>'<b>'+DIMS[k].s+' '+fmt(r.raw[k])+'</b>').join('、')
+      + ' 是你在这个世界里的摩擦力来源。</p>'
+    + '<div class="quote"><div class="qk">你在那里的日常</div><p>'+w1.w.scene+'</p></div>'
+    + '</div>';
+  const tie = (a,b)=> (a.sc - b.sc) <= 5 && (a.sc - b.sc) >= -5;
+  h += '<ul class="rank-rest">';
+  r.ws.slice(1).forEach((o,idx)=>{
+    const t = tie(o, r.ws[idx]) ? '<span class="tie">并列</span>' : '';
+    h += '<li><span class="i">0'+(idx+2)+'</span>'
+      + '<span class="n">'+o.w.name+t+'<small>'+o.w.place+' · '+o.w.mood+'</small></span>'
+      + '<span class="s">'+o.sc+'</span></li>';
+  });
+  h += '</ul></div>';
+
+  // 04 同伴
+  const c = r.companions;
+  h += '<div class="sec"><div class="sec-h"><span class="no">04</span><h2>与你同行的三个人</h2><span class="note">'+w1.w.name+'</span></div>';
+  h += '<div class="comps">'
+    + '<div class="comp big"><div class="rel">相似支持</div><div class="cn">'+c.sim.n+'</div>'
+    +   '<div class="cf">'+FNS[c.sim.fn].n+' / '+FNS[c.sim.fn].en+'</div>'
+    +   '<p>'+c.sim.how+'</p><p>你们的相似之处在于：同一件事不用解释太多，对方已经知道你在意什么。</p></div>'
+    + '<div class="comp"><div class="rel">互补补位</div><div class="cn">'+c.comp.n+'</div>'
+    +   '<div class="cf">'+FNS[c.comp.fn].n+' / '+FNS[c.comp.fn].en+'</div>'
+    +   '<p>'+c.comp.how+'</p><p>你相对弱的那一项（'+DIMS[c.compDim].s+'，'+fmt(r.raw[c.compDim])+'）正好是他不会漏的地方。</p></div>'
+    + '<div class="comp"><div class="rel">高张力成长</div><div class="cn">'+c.tension.n+'</div>'
+    +   '<div class="cf">'+FNS[c.tension.fn].n+' / '+FNS[c.tension.fn].en+'</div>'
+    +   '<p>'+c.tension.clash+'</p><p>但他会逼你看见一直在绕开的东西：'+DIMS[c.tensionDim].s+'。'+DIMS[c.tensionDim].l+'</p></div>'
+    + '</div></div>';
+
+  // 05 优势与代价
+  h += '<div class="sec"><div class="sec-h"><span class="no">05</span><h2>优势、代价与一条建议</h2><span class="note">'+fn.n+'</span></div>';
+  h += '<div class="tri">'
+    + '<div><h3>优势</h3><p>'+fn.adv+'</p></div>'
+    + '<div><h3>可能代价</h3><p>'+fn.cost+'</p></div>'
+    + '<div><h3>成长建议</h3><p>'+fn.grow+'</p></div>'
+    + '</div></div>';
+
+  // 06 可信度
+  h += '<div class="sec"><div class="sec-h"><span class="no">06</span><h2>这份结果的可信度</h2><span class="note">'+credText(r.cred)+'</span></div>';
+  h += '<div class="cred mono">'
+    + '<span>用时 <b>'+Math.max(1,Math.round(r.dur))+'s</b></span>'
+    + '<span>一致性 <b>'+Math.round((1-clamp(r.gap/4,0,1))*100)+'%</b></span>'
+    + '<span>注意力检验 <b>'+(r.attnOK?'通过':'未通过')+'</b></span>'
+    + '</div>';
+  h += '<p style="margin-top:16px;max-width:42em;line-height:1.9;color:var(--p-ink-2)">'+credNote(r.cred, r)+'</p></div>';
+
+  // 操作
+  h += '<div class="acts">'
+    + '<button class="btn-fill" data-act="copy">复制结果</button>'
+    + '<button class="btn-line" data-act="restart">重测一次</button>'
+    + '<a class="btn-line" href="#/method" style="text-decoration:none;display:inline-flex;align-items:center">方法与边界</a>'
+    + '</div>';
+  h += '<p class="disclaim">本结果为非官方同人娱乐性自我探索，不是临床诊断，也不是角色鉴定。'
+    + '世界观与角色名称版权归原作者及权利方所有；30 题短版的结果仅供参考，请勿据此刻意改变生活决策。</p>';
+  h += '</div></section>';
+
+  return h;
+}
+
+/* ---- 世界坐标图 ---- */
+function worldMap(r){
+  const W = 720, H = 420, PAD = 56;
+  const X = v => PAD + (v+1)/2*(W-PAD*2);
+  const Y = v => H - PAD - (v+1)/2*(H-PAD*2);
+  const ux = clamp((r.s.OR - r.s.RI), -1, 1);
+  const uy = clamp(((r.s.SO + r.s.BE)/2 - r.s.AU), -1, 1);
+
+  let s = '<svg class="map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="十四个世界观与你所在位置的关系图">';
+  s += '<line class="ax" x1="'+PAD+'" y1="'+(H-PAD)+'" x2="'+(W-PAD)+'" y2="'+(H-PAD)+'"/>';
+  s += '<line class="ax" x1="'+PAD+'" y1="'+PAD+'" x2="'+PAD+'" y2="'+(H-PAD)+'"/>';
+  s += '<line class="ax" x1="'+PAD+'" y1="'+(H/2)+'" x2="'+(W-PAD)+'" y2="'+(H/2)+'" stroke-dasharray="2 6"/>';
+  s += '<line class="ax" x1="'+(W/2)+'" y1="'+PAD+'" x2="'+(W/2)+'" y2="'+(H-PAD)+'" stroke-dasharray="2 6"/>';
+  s += '<text class="axis" x="'+(W-PAD)+'" y="'+(H-PAD+22)+'" text-anchor="end">秩序 →</text>';
+  s += '<text class="axis" x="'+(PAD+4)+'" y="'+(H-PAD+22)+'">← 混沌</text>';
+  s += '<text class="axis" x="'+(PAD+8)+'" y="'+(PAD+16)+'">↑ 同行</text>';
+  s += '<text class="axis" x="'+(PAD+8)+'" y="'+(H-PAD-10)+'">↓ 独行</text>';
+
+  WORLDS.forEach(w=>{
+    const px = X(w.x), py = Y(w.y);
+    const right = w.x < .35;
+    const tx = right ? px+9 : px-9;
+    const anchor = right ? 'start' : 'end';
+    s += '<circle class="wdot" cx="'+px+'" cy="'+py+'" r="2.6"/>';
+    s += '<text class="lbl" x="'+tx+'" y="'+(py+3.5)+'" text-anchor="'+anchor+'">'+w.name+'</text>';
+  });
+
+  const mx = X(ux), my = Y(uy);
+  s += '<g><circle class="me-halo" cx="'+mx+'" cy="'+my+'" r="11" style="transform-box:fill-box;transform-origin:center"/>'
+    + '<circle class="me" cx="'+mx+'" cy="'+my+'" r="5.5"/>'
+    + '<text class="lbl" x="'+(mx+12)+'" y="'+(my+4)+'" style="fill:var(--accent);font-weight:500">你</text></g>';
+  s += '</svg>';
+  return '<div class="map-wrap">'+s+'</div>';
+}
+
+/* ---- 方法页 ---- */
+function viewMethod(){
+  let h = '<div class="method"><div class="wrap">'
+    + '<a class="back-home mono" href="#/">← 回到首页</a>'
+    + '<div class="mono" style="color:var(--accent);margin-bottom:12px">Method &amp; Boundary</div>'
+    + '<h1>方法与边界</h1>'
+    + '<p class="lead">这份测验按"自评量表 + 加权匹配"的方式搭：先测 13 个可观察的倾向，再算你和 14 个世界观的贴合度，最后按功能互补在三类关系里各挑一个角色。所有阈值、公式和短板都写在这里。</p>';
+
+  h += '<div class="m-block"><div class="sn">01 / 量表与反向题</div><h2>怎么算分</h2>'
+    + '<p>每题 5 点：1 非常不符合、2 比较不符合、3 不确定/一般、4 比较符合、5 非常符合。标 <b>R</b> 的题是反向题，作答值先做 <b>6 − 原值</b> 转换，再与同维度其他题一起求平均。</p>'
+    + '<div class="formula">维度原始分 m = 该维度题目的平均分（反向题已转换）\n标准化 s = (m − 1) ÷ 4        // 落到 0—1\n报告里的 0—100 = s × 100</div></div>';
+
+  h += '<div class="m-block"><div class="sn">02 / 十三个维度</div><h2>题目分布</h2><table><thead><tr><th>维度</th><th>题号</th><th>反向</th></tr></thead><tbody>';
+  Object.keys(DIMS).forEach(k=>{
+    const idx = [];
+    ITEMS.forEach((it,i)=>{ if(it.d===k) idx.push('Q'+(i+1)); });
+    const rev = ITEMS.some(it=>it.d===k && it.r) ? '含反向题' : '—';
+    h += '<tr><td><b>'+DIMS[k].n+'</b></td><td>'+idx.join('、')+'</td><td>'+rev+'</td></tr>';
+  });
+  h += '<tr><td><b>注意力检验</b></td><td>Q'+ (ITEMS.findIndex(it=>it.attn)+1) +'</td><td>不计维度分</td></tr>';
+  h += '</tbody></table>'
+    + '<p style="margin-top:14px">其中「回避应对」只由 1 题测量，仅用于三项应对策略之间的相对比较，不单独下结论。</p></div>';
+
+  h += '<div class="m-block"><div class="sn">03 / 队伍定位</div><h2>十个功能怎么判</h2>'
+    + '<p>先看命中条件，再比强度分；命中者里强度最高的为主功能，次高的为副功能。如果一条都不命中，直接取强度分最高的一项，不会让你空手而归。</p>'
+    + '<table><thead><tr><th>功能</th><th>命中条件</th></tr></thead><tbody>'
+    + '<tr><td><b>领航</b></td><td>社交 ≥ 3.5 且 风险 ≥ 3.5</td></tr>'
+    + '<tr><td><b>策士</b></td><td>认知 ≥ 3.5 且 秩序 ≥ 3.5</td></tr>'
+    + '<tr><td><b>守护</b></td><td>归属 ≥ 3.5 且 稳定 ≥ 3.5</td></tr>'
+    + '<tr><td><b>执行</b></td><td>秩序 ≥ 3.5 且 求解 ≥ 3.5</td></tr>'
+    + '<tr><td><b>调和</b></td><td>宜人 ≥ 3.8 且 社交 ≥ 3.0</td></tr>'
+    + '<tr><td><b>探索</b></td><td>探索 ≥ 3.5 且 风险 ≥ 3.5</td></tr>'
+    + '<tr><td><b>游侠</b></td><td>自主 ≥ 3.5 且 社交 ≤ 2.6</td></tr>'
+    + '<tr><td><b>观察</b></td><td>认知 ≥ 3.5 且 社交 ≤ 3.0</td></tr>'
+    + '<tr><td><b>务实</b></td><td>秩序 ≥ 3.5 且 稳定 ≥ 3.5 且 风险 ≤ 3.2</td></tr>'
+    + '<tr><td><b>表达</b></td><td>社交 ≥ 4.0 且 宜人 ≥ 3.0</td></tr>'
+    + '</tbody></table></div>';
+
+  h += '<div class="m-block"><div class="sn">04 / 世界观匹配</div><h2>匹配分公式</h2>'
+    + '<p>每个世界观有 3 个核心维度和 2 个摩擦维度。核心维度贴合加分，摩擦维度贴合减分，因此不存在"维度多就占便宜"的情况，14 个世界观在同一把尺子上比较。</p>'
+    + '<div class="formula">匹配分 = 50 + 55 × (核心维度 s 均值 − 0.5) − 25 × (摩擦维度 s 均值 − 0.5)\n结果限制在 0—100；相差 5 分以内视为并列。</div>'
+    + '<table><thead><tr><th>世界观</th><th>核心维度</th><th>摩擦维度</th></tr></thead><tbody>';
+  WORLDS.forEach(w=>{
+    h += '<tr><td><b>'+w.name+'</b></td><td>'+w.core.map(k=>DIMS[k].s).join('、')+'</td><td>'+w.fric.map(k=>DIMS[k].s).join('、')+'</td></tr>';
+  });
+  h += '</tbody></table></div>';
+
+  h += '<div class="m-block"><div class="sn">05 / 同伴</div><h2>三类关系怎么选</h2>'
+    + '<p><b>相似支持</b>：功能与你主功能相同，或属于相邻功能——不用解释就能配合的人。<br>'
+    + '<b>互补补位</b>：在你最低的三个维度里，恰好是对方的功能强项——你漏的地方他兜得住。<br>'
+    + '<b>高张力成长</b>：功能上与你的主功能正面相撞，但对方的高维正好压在你的低维上——会吵，也会把你看不见的部分撬开。</p></div>';
+
+  h += '<div class="m-block"><div class="sn">06 / 可信度</div><h2>什么情况会被标"偏低"</h2>'
+    + '<p>三种情况：注意力检验题没有按提示作答；全程用时低于 90 秒（平均每题不到 3 秒）；同维度正反向题的回答均值差异超过 1.25（说明答案停在中间或前后不一致）。'
+    + '前两种标"偏低"，第三种标"一般"，其余为"可参考"。任何情况下都不会替你隐藏结果，只会如实标注。</p></div>';
+
+  h += '<div class="m-block"><div class="sn">07 / 边界</div><h2>这不是什么</h2>'
+    + '<p>不是临床诊断，不是人格定论，不是角色鉴定，也不能用来评价别人。它测的是"你在一个虚构世界里更可能站在哪个位置、和谁走得近"，仅此而已。'
+    + '30 题的短版在信度上必然弱于长版：同一批题隔一段时间再答，结果可能有 1—2 个维度的漂移，主功能通常稳定，世界观排名可能出现并列互换。</p>'
+    + '<p>文中动漫世界观与角色名称版权归原作者及权利方所有。本测验为非官方同人作品，与任何官方无关，不得作为官方测试传播，也不得用于付费产品。</p></div>';
+
+  h += '</div></div>';
+  return h;
+}
+
+/* =========================================================
+   6. 路由与事件
+   ========================================================= */
+function route(){
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  if(h === 'quiz'){ app.innerHTML = viewQuiz(); }
+  else if(h === 'result'){ app.innerHTML = viewResult(); afterResult(); }
+  else if(h === 'method'){ app.innerHTML = viewMethod(); window.scrollTo(0,0); }
+  else { app.innerHTML = viewCover(); window.scrollTo(0,0); }
+}
+
+function afterResult(){
+  window.scrollTo(0,0);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(()=>{
+    const c = document.querySelector('[data-count]');
+    if(c && !reduce){
+      const target = parseInt(c.getAttribute('data-count'),10);
+      const t0 = performance.now();
+      const step = t=>{
+        const p = Math.min(1, (t-t0)/900);
+        c.textContent = Math.round(target * (1-Math.pow(1-p,3)));
+        if(p<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  });
+}
+
+function goto(hash){ location.hash = hash; }
+
+function answer(i, v){
+  S.answers[i] = v;
+  save();
+  const card = document.getElementById('qcard');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const adv = ()=>{
+    if(i >= ITEMS.length-1){
+      S.done = 1;
+      S.at = Date.now();
+      S.code = 'CF-' + Math.random().toString(36).slice(2,6).toUpperCase();
+      save();
+      goto('#/result');
+    }else{
+      S.idx = i+1; save();
+      route();
+    }
+  };
+  if(card && !reduce){ card.classList.add('out'); setTimeout(adv, 170); }
+  else adv();
+}
+
+document.addEventListener('click', e=>{
+  const go = e.target.closest('[data-go]');
+  if(go){
+    if(go.dataset.go === 'quiz'){
+      if(!S.t0) S.t0 = Date.now();
+      if(S.answers.every(v=>v>0)) reset();
+      goto('#/quiz');
+      return;
+    }
+    if(go.dataset.go === 'result'){ goto('#/result'); return; }
+  }
+  const opt = e.target.closest('.opt');
+  if(opt){ answer(parseInt(opt.dataset.i,10), parseInt(opt.dataset.v,10)); return; }
+
+  const act = e.target.closest('[data-act]');
+  if(act){
+    const a = act.dataset.act;
+    if(a === 'prev'){ if(S.idx>0){ S.idx--; save(); route(); } }
+    if(a === 'restart'){ reset(); goto('#/quiz'); }
+    if(a === 'copy'){
+      const r = score();
+      const txt = buildShare(r);
+      const done = ()=>{ act.textContent = '已复制'; setTimeout(()=>act.textContent='复制结果', 1800); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(()=>{
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try{ document.execCommand('copy'); done(); }catch(err){}
+          ta.remove();
+        });
+      }
+    }
+  }
+});
+
+// hover 时点亮刻度
+document.addEventListener('mouseover', e=>{
+  const opt = e.target.closest('.opt');
+  if(!opt) return;
+  const v = parseInt(opt.dataset.v,10);
+  opt.querySelectorAll('.tick i').forEach((t,k)=>{ t.classList.toggle('on', k < v); });
+});
+
+document.addEventListener('keydown', e=>{
+  if(location.hash.indexOf('quiz')<0) {
+    if((e.key === 'Enter' || e.key === ' ') && (location.hash==='' || location.hash==='#/')){
+      const b = document.querySelector('.cta-row .btn-primary');
+      if(b){ e.preventDefault(); b.click(); }
+    }
+    return;
+  }
+  if(/^[1-5]$/.test(e.key)){
+    const i = S.idx;
+    const btn = document.querySelector('.opt[data-v="'+e.key+'"]');
+    if(btn){ e.preventDefault(); answer(i, parseInt(e.key,10)); }
+  }
+  if(e.key === 'ArrowLeft'){ if(S.idx>0){ S.idx--; save(); route(); } }
+});
+
+window.addEventListener('hashchange', route);
+
+/* ---- 初始化 ---- */
+load();
+if(location.hash.indexOf('result') >= 0 && (!S.done || !S.code)) location.hash = '#/';
+route();
+</script>
+</body>
+</html>
